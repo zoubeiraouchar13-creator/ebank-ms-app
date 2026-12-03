@@ -4,11 +4,11 @@ spring:
       server:
         webflux:
           globalcors:
-            cors-configuration:
+            cors-configurations:
               '[/**]':
                 allowedOrigins: "*"
                 allowedMethods: "*"
-                allowed-headers: "*"
+                allowedHeaders: "*"
 #spring:
 #  cloud:
 #    gateway:

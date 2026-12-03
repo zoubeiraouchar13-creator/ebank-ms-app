@@ -26,11 +26,19 @@ public class EbankAIAgent {
     }
 
     public String chat(Prompt prompt){
-        return chatClient.prompt(prompt).call().content();
+        return chat("default", prompt);
     }
 
     public Flux<String> chatStream(Prompt prompt){
-        return chatClient.prompt(prompt).stream().content();
+        return chatStream("default", prompt);
+    }
+
+    // Spring AI 2.x : sans identifiant de conversation, MessageChatMemoryAdvisor leve
+    // "conversationId cannot be null" (erreur 500)
+    public Flux<String> chatStream(String conversationId, Prompt prompt){
+        return chatClient.prompt(prompt)
+                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
+                .stream().content();
     }
 
     // Spring AI 2.x : MessageChatMemoryAdvisor exige un identifiant de conversation

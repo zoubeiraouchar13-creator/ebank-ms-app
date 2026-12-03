@@ -2,7 +2,7 @@
   <div class ="card-body">
     <input [(ngModel)]="query" type="text" class="form-control m-2" style="display: inline; width:80%">
     <button (click)="askAgentStream()" class="btn btn-primary" style ="display: inline; width:80%">
-      <i class="bi bis-search"></i>
+      <i class="bi bi-search"></i>
     @if(loadingService.isLoading()){
       <div class="spinner-border text-primary" role="status">
         <span class="visually-hidden">Loading...</span>

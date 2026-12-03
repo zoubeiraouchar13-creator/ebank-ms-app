@@ -25,12 +25,12 @@ export class BotUi {
 
   askAgent(){
     this.response$ = this.http
-      .get("http://localhost:9999/EBANK-BOT/chat?query="+ this.query, {responseType:'text'})
+      .get("http://localhost:9999/ebank-chatbot/chat?query=" + encodeURIComponent(this.query), {responseType:'text'})
   }
 
   askAgentStream(){
     this.response$ = this.http
-      .get("http://localhost:9999/EBANK-BOT/chatStream?query="+ this.query, {responseType:'text', observe: "events", reportProgress : true})
+      .get("http://localhost:9999/ebank-chatbot/chatStream?query=" + encodeURIComponent(this.query), {responseType:'text', observe: "events", reportProgress : true})
       .pipe(map(event => {
         switch(event.type){
           case HttpEventType.Sent:
